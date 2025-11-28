@@ -1,0 +1,72 @@
+#   ATM Menu 
+#   Use of Data Structures 
+users = {
+    'Lamar': {'pin': '1146', 'balance': 8900, 'transactions': []},
+    'Ghena': {'pin': '1147', 'balance': 7000, 'transactions': []},
+    'Reema': {'pin': '1148', 'balance': 9000, 'transactions': []}
+}
+# menu options tuple (fixed options)
+menu_options = ("Withdraw", "Deposit", "Check Balance", "Exit")
+
+# Display welcome message
+print("Welcome to the ATM System")
+
+# 2 Defined Function
+# withdraw Functions To help the user withdraw the desired amount from his account 
+def withdraw(current_user):
+    amount= float(input("Enter amount to withdraw:"))
+    if  amount <= users[current_user]['balance']:
+        users[current_user]['balance'] -= amount
+        users[current_user]['transactions'].append(f"Withdrew {amount}") #To store drag operations in the dictionary
+        print("Withdrawal successful!")
+    else:
+     print("Error: Not enough balance!") 
+
+# deposit Function To help the user deposit the desired amount into his account
+def deposit(current_user):
+    amount = float(input("Enter amount to deposit: "))
+    users[current_user]['balance'] += amount
+    users[current_user]['transactions'].append(f"Deposited {amount}") #To store deposits in the dictionary
+    print("Deposit successful!")
+
+#  check_balance Function to check the amount left in the user account
+def check_balance(current_user):
+    print("Your balance is:", users[current_user]["balance"])
+
+
+# User Input
+# Ask the user to enter username and PIN
+username = input("Enter your username: ")
+pin = input("Enter your PIN: ")
+
+# Validate username and PIN
+if username in users and users[username]['pin'] == pin:
+    print("Login successful!")
+
+    # Display ATM menu
+    while True:
+        print("\nATM Menu:")
+        print("1. Withdraw")
+        print("2. Deposit")
+        print("3. Check Balance")
+        print("4. Exit")
+
+        option = input("Select an option (1-4): ")
+
+        if option == "1":
+            print("Withdraw selected")
+            withdraw(username)
+        elif option == "2":
+            print("Deposit selected")
+            deposit(username)
+        elif option == "3":
+            print("Check Balance selected")
+            check_balance(username)
+        elif option == "4":
+            print("Thank you for using the ATM. Goodbye!")
+            break
+        else:
+            print("Invalid option. Please try again.")
+
+else:
+    print("Invalid username or PIN.")
